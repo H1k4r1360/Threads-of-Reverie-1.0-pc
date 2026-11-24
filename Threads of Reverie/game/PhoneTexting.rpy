@@ -4,6 +4,9 @@ define nvl_mode = "phone"  ##Allow the NVL mode to become a phone conversation
 default MC_Name = "[povname]" ##The name of the main character (or a list of names), used to place them on the screen
 define phone_icons = {} ##Optional icon per character, like {"Eileen": "eileen_icon.png"}
 
+define n_nvl = Character("You", kind=nvl, callback=Phone_SendSound) #Send sounds for the MC, receive sound for the other characters
+define e_nvl = Character("Mom", kind=nvl, callback=Phone_ReceiveSound)
+
 init -1 python:
     phone_position_x = 0.3
     phone_position_y = 0.5
@@ -127,9 +130,9 @@ screen nvl_phonetext(dialogue):
                 #If this is the first message of the character, show an icon
                 if previous_d_who != d.who:
                     if is_mc:
-                        $ message_icon = phone_icons.get(d.who, "phone_send_icon.png")
+                        $ message_icon = phone_icons.get(d.who, "images/phone_send_icon.png")
                     else:
-                        $ message_icon = phone_icons.get(d.who, "phone_received_icon.png")
+                        $ message_icon = phone_icons.get(d.who, "images/phone_received_icon.png")
 
                     add message_icon:
                         if d.current and Phone_IsNewMessage():
@@ -140,7 +143,7 @@ screen nvl_phonetext(dialogue):
 
                 vbox:
                     yalign 1.0
-                    if not is_mc and previous_d_who != d.who:
+                    if previous_d_who != d.who:
                         text d.who style "phone_name_text"
 
                     frame:
@@ -190,17 +193,17 @@ style phone_bubble is default:
     xsize 350
 
 style phone_mc_bubble is phone_bubble:
-    background Frame("phone_send_frame.png", 23, 23, 23, 23)
+    background Frame("images/phone_send_frame.png", 23, 23, 23, 23)
 
 style phone_other_bubble is phone_bubble:
-    background Frame("phone_received_frame.png", 23, 23, 23, 23)
+    background Frame("images/phone_received_frame.png", 23, 23, 23, 23)
 
 style phoneFrame is default
 style phone_mc is nvl_label ##Add who_style="phone_mc" to a Character to put it on the main character side
 
 style phoneFrame_frame:
-    background Transform("phone_background.png", xcenter=0.5,yalign=0.5)
-    foreground Transform("phone_foreground.png", xcenter=0.5,yalign=0.5)
+    background Transform("images/phone_background.png", xcenter=0.5,yalign=0.5)
+    foreground Transform("images/phone_foreground.png", xcenter=0.5,yalign=0.5)
     
     ysize 815
     xsize 495
@@ -220,8 +223,8 @@ style phone_choice_button:
     xalign 0.5
     xsize 420
     padding (20, 15)
-    background Frame("phone_received_frame.png", 23, 23, 23, 23)
-    hover_background Frame("phone_send_frame.png", 23, 23, 23, 23)
+    background Frame("images/phone_received_frame.png", 23, 23, 23, 23)
+    hover_background Frame("images/phone_send_frame.png", 23, 23, 23, 23)
 
 style phone_choice_text:
     xalign 0.5

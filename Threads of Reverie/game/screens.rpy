@@ -1306,24 +1306,28 @@ style notify_text:
 
 screen nvl(dialogue, items=None):
 
-    window:
-        style "nvl_window"
+    if nvl_mode == "phone":
+        use PhoneDialogue(dialogue, items)
 
-        has vbox:
-            spacing gui.nvl_spacing
+    else:
+        
 
-        ## Displays dialogue in either a vpgrid or the vbox.
-        if gui.nvl_height:
+        window:
+            style"nvl_window"
 
-            vpgrid:
-                cols 1
-                yinitial 1.0
+            has vbox:
+                spacing gui.nvl_spacing
+        
 
+            if gui.nvl_height:
+                vpgrid:
+                    cols 1
+                    yinitial 1.0
+                    use nvl_dialogue(dialogue)
+            else:
                 use nvl_dialogue(dialogue)
 
-        else:
-
-            use nvl_dialogue(dialogue)
+                
 
         ## Displays the menu, if given. The menu may be displayed incorrectly if
         ## config.narrator_menu is set to True.
