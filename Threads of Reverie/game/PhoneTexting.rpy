@@ -1,7 +1,7 @@
 # Here's the code for the phone!
 
 define nvl_mode = "phone"  ##Allow the NVL mode to become a phone conversation
-default MC_Name = "Nighten" ##The name of the main character (or a list of names), used to place them on the screen
+default MC_Name = "[povname]" ##The name of the main character (or a list of names), used to place them on the screen
 define phone_icons = {} ##Optional icon per character, like {"Eileen": "eileen_icon.png"}
 
 init -1 python:
