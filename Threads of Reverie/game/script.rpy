@@ -1,18 +1,17 @@
 ﻿
 
-
+image bg shower= "images/shower.png"
 image bg hallway = "images/Uni hallway.png"
 image bg dorm light off = "images/light off bed.png"
-image bg dorm  light on = "images/light on bed.png"
+image bg dorm light on = "images/light on bed.png"
 define pov = Character("[povname]")
 define n = Character("You")
 
-define e_nvl = Character("Mom", kind=nvl, callback=Phone_ReceiveSound)
-define n_nvl= Character("You", kind=nvl, who_style="phone_mc",callback=Phone_SendSound)
 
 define config.adv_nvl_transition= None
 define config.nvl_adv_transition= Dissolve(0.3)
 label start:
+
     $ povname = renpy.input ("Identify yourself, Thread.", length=20)
     $ povname =povname.strip()
 
@@ -22,8 +21,10 @@ label start:
 
     "A Reminder: Your gender is simply your choice. There are no alternate routes based on this."
 
-    scene bg hallway
     
+    scene bg hallway
+
+
     "You’re walking back to your dorm after a tiring day full of classes and lectures."
     "As you walk back, your stomach grumbles, and you suddenly remember you haven’t bought groceries yet."
     "Nor do you have any snacks at home. Not even a single measly packet of ramen."
@@ -45,5 +46,9 @@ label start:
     e_nvl "Don't be home too late"
     e_nvl "love you <3"
     n_nvl "Love you too <3"
-   
-    return
+
+    "You look at your phone doomscrolling a bit, before deciding \"Okay, I stink.\"and get in the shower."
+    scene bg shower
+    play sound "audio/shower.mp3" volume 0.5
+
+    pause

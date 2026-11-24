@@ -4,7 +4,7 @@ define nvl_mode = "phone"  ##Allow the NVL mode to become a phone conversation
 default MC_Name = "[povname]" ##The name of the main character (or a list of names), used to place them on the screen
 define phone_icons = {} ##Optional icon per character, like {"Eileen": "eileen_icon.png"}
 
-define n_nvl = Character("You", kind=nvl, callback=Phone_SendSound) #Send sounds for the MC, receive sound for the other characters
+define n_nvl = Character("You", kind=nvl,who_style="phone_mc", callback=Phone_SendSound) #Send sounds for the MC, receive sound for the other characters
 define e_nvl = Character("Mom", kind=nvl, callback=Phone_ReceiveSound)
 
 init -1 python:
