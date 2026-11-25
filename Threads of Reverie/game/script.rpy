@@ -1,11 +1,26 @@
 ﻿
-
 image bg shower= "images/shower.png"
 image bg hallway = "images/Uni hallway.png"
 image bg dorm light off = "images/light off bed.png"
 image bg dorm light on = "images/light on bed.png"
+image street_light_off = "images/light off street.png"
+image street_light_on = "images/light on street.png"
+image bg konbini="images/Konbini.png"
+image cg_1="images/cg.png"
+image mm="images/cg1- -_-.png"
+image o="images/cg1- -o-.png"
+image sigh="images/cg1- -o-111.png"
+image smirk="images/cg1- ^v^.png"
+image shut_up="images/cg1- shut up.png"
+transform street_light_flicker:
+    alpha 0.0
+    linear 0.1 alpha 1.0
+    linear 0.1 alpha 0.0
+    repeat
+
 define pov = Character("[povname]")
 define n = Character("You")
+define a = Character("Asher")
 
 
 define config.adv_nvl_transition= None
@@ -50,5 +65,81 @@ label start:
     "You look at your phone doomscrolling a bit, before deciding \"Okay, I stink.\"and get in the shower."
     scene bg shower
     play sound "audio/shower.mp3" volume 0.5
+
+    "The steam and running hot water feel great on your skin, but also make you a 1000 times more tired as if today's weariness has well and truly seeped into your bones."
+    "You finish your shower and get out, drying yourself off and putting on your pajamas."
+    stop sound fadeout 0.5
+    scene bg dorm light on
+    
+    "After you get dressed, you contemplate a few minutes on whether you should go to the convenience store."
+    n "I mean...I'm not thaaaattt hungry...but I also am."
+    n "UGH WHY DO ONLINE DELIVERY APPS NOT DELIVER THIS LATE???"
+
+    scene bg hallway
+
+    play sound "audio/SIGH.mp3" volume 0.5
+    
+    "With a sigh, you drag yourself out of your dorm, not bothering to change out of your pj's."
+    stop sound fadeout 0.5
+
+    n "I mean..it's not like anyone's going to be there this late...right?"
+    
+    scene street_light_on
+
+    "Anyway, what does it matter? Lots of people probably wear pajamas to convenience stores."
+    "As you make your way to the store, you notice the streetlamps flicker much more than usual."
+    
+    scene street_light_off
+    show street_light_on at street_light_flicker
+
+    "But that's probably just your imagination."
+    "..."
+    scene bg konbini
+    "You finally make it to the convenience store, just in the nick of time." 
+    scene cg_1
+    "For you just caught Asher locking up, and after a lot of pleading, he finally agrees not to lock up yet."
+
+    a "I can't believe this. I was about to go home." 
+    a "You just HAD to come, didn't you?"
+    a "It's a good thing for you that I'm your best friend, cause if not I would have locked up and ditched you a long time ago."
+    n "Oh please. You wouldn't do that. You love me too much."
+    a "Don't flatter yourself. I just don't want to deal with your whining tomorrow."
+    n "Rude. I was going to buy you an icecream to make up for it but I guess you don't want it.."
+    scene mm
+
+    a "Give me that."
+    "You simply smirk at your cunning."
+    scene sigh
+    a "You're such a pain, I swear."
+    n "But you know you love me~"
+    scene smirk
+    a "Nope. Thanks for the icecream, sucker."
+    n "Hey! Oh wait, that's right, it's because you have someone else you love right? What was her name?"
+    scene shut_up
+    a "Don't you dare. Shut up."
+    n "It was..Serenity, wasn't it?~"
+    scene cg_1
+    a "I'm locking up."
+    n "ASHER WAIT MY DUDE I WAS JUST JOKING YOU KNOW HOW I AM I'M AN IDIOT!"
+    scene smirk
+    "It's Asher's turn to smirk now. You scowl. Darn it. You've been outwitted yet again."
+    "You walk the aisles of the store and get some instant ramen, an ice cream for Asher, and pay at the counter."
+    scene o
+    a "Want me to walk you home?"
+    "It's then an idea for payback sparks in your mind."
+    n "I'll be fine. But save that gentlemanly behavior for Serenity okay~?"
+    "You giggle and dash out of the store before he can catch you."
+    scene cg_1
+    pause 1.0
+    scene street_light_on
+    "As you walk back home, you're so tired, you're dragging your feet. You can't wait to get home already but then..."
+    
+    scene street_light_off
+    show street_light_on at street_light_flicker
+
+    "The street lamps flicker more rapidly. As if on cue, you feel a prickle at the back of your neck."
+    "You have no idea why, but you are filled with DREAD."
+    "Complete and absolute DREAD."
+    "You don't know why, because there is nothing there."
 
     pause
