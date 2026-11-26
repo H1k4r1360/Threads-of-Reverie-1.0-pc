@@ -12,27 +12,36 @@ image o="images/cg1- -o-.png"
 image sigh="images/cg1- -o-111.png"
 image smirk="images/cg1- ^v^.png"
 image shut_up="images/cg1- shut up.png"
+image spookie="images/ooh spoookiee.png"
+image spookie_closer="images/ooh spoookiee 2.png"
+image hide_away="images/alley.png"
+image found="images/found.png"
+image game_over_1="images/death.png"
+image screen_black="images/black.png"
 transform street_light_flicker:
     alpha 0.0
     linear 0.1 alpha 1.0
     linear 0.1 alpha 0.0
     repeat
 
-define pov = Character("[povname]")
-define n = Character("You")
-define a = Character("Asher")
+define pov = Character("[povname]", color="#8ab79f")
+define n = Character("You", color="#8ab79f")
+define a = Character("Asher", color="#c81847")
+define c = Character("Cloaked Figure", color= "#000000")
+define nvl_narrator = Character(None, kind=nvl)
 
 
 define config.adv_nvl_transition= None
 define config.nvl_adv_transition= Dissolve(0.3)
 label start:
 
+    scene screen_black
     $ povname = renpy.input ("Identify yourself, Thread.", length=20)
     $ povname =povname.strip()
 
     if not povname:
         $ povname= "Sage"
-    pov "Voice Recognition Code: This is [povname]."
+    n "Voice Recognition Code: This is [povname]."
 
     "A Reminder: Your gender is simply your choice. There are no alternate routes based on this."
 
@@ -142,4 +151,62 @@ label start:
     "Complete and absolute DREAD."
     "You don't know why, because there is nothing there."
 
-    pause
+    menu:
+        "Look around.":
+            jump look_round
+        "Run":
+            jump run_away
+ 
+label look_round:
+    scene spookie
+    "As you look around you spot a hooded black figure."
+    "As it advances toward you, you know instinctively, you need to RUN."
+    scene street_light_on
+    "After running for what seems like ages, you pause and look back."
+    "That was a mistake."
+    scene spookie_closer
+    "The figure is advancing even more quickly now."
+    jump continue_1
+
+label run_away:
+    "You instinctively run, in fear. After a while you look back, certain it's just paranoia."
+    scene spookie
+    "A hooded black figure is following you."
+    jump continue_1
+
+
+label continue_1:
+    menu:
+        "Hide.":
+            jump hide_from
+        "{color=#f00}Run. RUN. RUN.{/color}":
+            jump run_faster
+
+label hide_from:
+    scene hide_away
+    "You duck into an alley and hide. You hold your breath. You squeeze your eyes shut."
+    scene screen_blackblack
+
+    "After an eternity, you open your eyes."
+    scene found
+
+    "Messy black hair with silver eyes stare back at you."
+    c "Found you."
+
+    "You open your mouth to scream. But nothing comes out."
+    "But there’s a wet stickiness spreading throughout your body."
+    scene game_over_1
+
+    "Your eyelids droop and eventually even the warmth of your blood is gone."
+    scene screen_black
+    
+    "GAME OVER."
+    return
+
+label run_faster:
+    scene street_light_on
+    "You run. As fast as you can. No, faster. You look behind."
+    scene spookie
+    "The hooded black figure is still following after you."
+    "You turn the corner hoping to lose them and keep running for god knows how long."
+    return
