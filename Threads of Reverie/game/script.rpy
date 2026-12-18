@@ -1,4 +1,4 @@
-﻿
+
 image bg shower= "images/shower.png"
 image bg hallway = "images/Uni hallway.png"
 image bg dorm light off = "images/light off bed.png"
@@ -18,6 +18,9 @@ image hide_away="images/alley.png"
 image found="images/found.png"
 image game_over_1="images/death.png"
 image screen_black="images/black.png"
+image random_alley="images/random alleyway.png"
+image fall="images/fall.png"
+
 transform street_light_flicker:
     alpha 0.0
     linear 0.1 alpha 1.0
@@ -25,9 +28,12 @@ transform street_light_flicker:
     repeat
 
 define pov = Character("[povname]", color="#8ab79f")
-define n = Character("You", color="#8ab79f")
+define y = Character("You", color="#8ab79f")
 define a = Character("Asher", color="#c81847")
-define c = Character("Cloaked Figure", color= "#000000")
+define c = Character("Cloaked Figure", color= "#5A0000")
+define q = Character("???")
+define l = Character("Louvene", color="#df9ef0")
+define n = Character("Naiche", color="#b5cdec")
 define nvl_narrator = Character(None, kind=nvl)
 
 
@@ -41,7 +47,7 @@ label start:
 
     if not povname:
         $ povname= "Sage"
-    n "Voice Recognition Code: This is [povname]."
+    y "Voice Recognition Code: This is [povname]."
 
     "A Reminder: Your gender is simply your choice. There are no alternate routes based on this."
 
@@ -81,8 +87,8 @@ label start:
     scene bg dorm light on
     
     "After you get dressed, you contemplate a few minutes on whether you should go to the convenience store."
-    n "I mean...I'm not thaaaattt hungry...but I also am."
-    n "UGH WHY DO ONLINE DELIVERY APPS NOT DELIVER THIS LATE???"
+    y"I mean...I'm not thaaaattt hungry...but I also am."
+    y "UGH WHY DO ONLINE DELIVERY APPS NOT DELIVER THIS LATE???"
 
     scene bg hallway
 
@@ -91,7 +97,7 @@ label start:
     "With a sigh, you drag yourself out of your dorm, not bothering to change out of your pj's."
     stop sound fadeout 0.5
 
-    n "I mean..it's not like anyone's going to be there this late...right?"
+    y "I mean..it's not like anyone's going to be there this late...right?"
     
     scene street_light_on
 
@@ -111,32 +117,32 @@ label start:
     a "I can't believe this. I was about to go home." 
     a "You just HAD to come, didn't you?"
     a "It's a good thing for you that I'm your best friend, cause if not I would have locked up and ditched you a long time ago."
-    n "Oh please. You wouldn't do that. You love me too much."
+    y "Oh please. You wouldn't do that. You love me too much."
     a "Don't flatter yourself. I just don't want to deal with your whining tomorrow."
-    n "Rude. I was going to buy you an icecream to make up for it but I guess you don't want it.."
+    y "Rude. I was going to buy you an icecream to make up for it but I guess you don't want it.."
     scene mm
 
     a "Give me that."
     "You simply smirk at your cunning."
     scene sigh
     a "You're such a pain, I swear."
-    n "But you know you love me~"
+    y "But you know you love me~"
     scene smirk
     a "Nope. Thanks for the icecream, sucker."
-    n "Hey! Oh wait, that's right, it's because you have someone else you love right? What was her name?"
+    y "Hey! Oh wait, that's right, it's because you have someone else you love right? What was her name?"
     scene shut_up
     a "Don't you dare. Shut up."
-    n "It was..Serenity, wasn't it?~"
+    y "It was..Serenity, wasn't it?~"
     scene cg_1
     a "I'm locking up."
-    n "ASHER WAIT MY DUDE I WAS JUST JOKING YOU KNOW HOW I AM I'M AN IDIOT!"
+    y "ASHER WAIT MY DUDE I WAS JUST JOKING YOU KNOW HOW I AM I'M AN IDIOT!"
     scene smirk
     "It's Asher's turn to smirk now. You scowl. Darn it. You've been outwitted yet again."
     "You walk the aisles of the store and get some instant ramen, an ice cream for Asher, and pay at the counter."
     scene o
     a "Want me to walk you home?"
     "It's then an idea for payback sparks in your mind."
-    n "I'll be fine. But save that gentlemanly behavior for Serenity okay~?"
+    y "I'll be fine. But save that gentlemanly behavior for Serenity okay~?"
     "You giggle and dash out of the store before he can catch you."
     scene cg_1
     pause 1.0
@@ -185,7 +191,7 @@ label continue_1:
 label hide_from:
     scene hide_away
     "You duck into an alley and hide. You hold your breath. You squeeze your eyes shut."
-    scene screen_blackblack
+    scene screen_black
 
     "After an eternity, you open your eyes."
     scene found
@@ -209,4 +215,158 @@ label run_faster:
     scene spookie
     "The hooded black figure is still following after you."
     "You turn the corner hoping to lose them and keep running for god knows how long."
+    "..."
+    scene random_alley
+    "You're definetly lost. Where is this place?"
+    "You look behind to see if the figure is still following you and it is."
+    "You step back and trip over a rock. You flail your arms trying to find your balance as you fall."
+    scene fall
+    pause 1.0
+    scene screen_black
+    "You squeeze your eyes shut. You wait for the fall, but it never comes. Instead a pair of arms catch you before you fall, and help you up."
+    y "Huh..?"
+    "You open your eyes to meet a pair of gold ones. And a pair of grinning aquamarine ones."
+    "An identical girl and boy about your age, with the same ephmeral lavender-white hair, though the girl's is darker."
+    q "Well, well, well. If it isn't the very person we've been looking for, Sis."
+    q "It seems we meet again, harbringer."
+    c "Threads. What an absolute pleasure to meet you again."
+    c "Hand the girl over."
+    q "See, here's the thing. I don't quite feel like handing over unsuspecting harmless people over to you at the moment. Do you, Louvene?"
+    q "Not really, brother."
+    q "There you have it. You already know what I'm going to say next."
+    c "I do. But I'll give you a chance anyway."
+    q " Very well, then. Go to hell, loser."
+    c "First you, then I."
+    "The figure rushes towards you, the breeze whipping their cloak off, and you're just about to catch a glimpse of their face, and then-"
+    "You're back on campus."
+    y "What the-!?"
+    q "Relax, will you?"
+    q "He's right. You're quite safe now."
+    q "You must be rather confused. and perhaps terrified. I'm Louvene."
+    q "And I'm Naiche. The cooler, older, hotter twin, clearly."
+    l "Older by 60 seconds. And you certainly don't act like it. WHAT was that back there?"
+    l "WHY would you taunt him like that?"
+    n "Because he's a prick and I enjoy pissing him off."
+    play sound "audio/SIGH.mp3" volume 0.5
+    "Louvene rubs her forehead as if she mentally can't bear him."
+    l "Apologies. My brother can be a bit of an idiot at times."
+    n "Hey!"
+    n"I am not an idiot."
+    "He flicks Louvene's forehead, sighing in a mock-dissapointed way."
+    n "Anyways...I do have some advice for you, you know, to prove I'm not an idiot. Do try to forget what you saw today."
+    n "Au revoir."
+    "You blink, confused, and in that instant, they're gone."
+    "You walk back to your dorm, disoriented from the events of the night, and flop onto your bed not even bothering to take your shoes off"
+  
+    menu:
+        "You close your eyes.":
+            jump sleep
+        "You close your eyes.":
+            jump sleep
+        "You close your eyes.":
+            jump sleep
+
+label sleep:
+    "As darkness takes over, you can't help but realise that you have been in your pajamas the entire night."
+    "And atleast 4 people have seen you in them."
+    "You groan internally. Whatever happened to \"Nobody will be there this time of night\" ?"
+    "What a night."
+    "And those twins...that cloaked guy called them something...threads?"
+    "And just what did he want with you?"
+    "Whatever he wanted, you are grateful for their help."
+    "As your consciousness fades away, you think about those unusual twins."
+    "That girl was pretty serious. And that boy was the polar opposite."
+    "You're more intrigued about:" 
+    "({color=#f00}Route Selection.{/color})"
+
+    menu:
+        "Naiche.":
+            jump route_naiche
+        "Louvene.":
+            jump route_louvene
+
+
+label route_naiche:
+    "You finally fall asleep, exhausted from the day's events."
+    "...."
+    "...."
+    q "Wakey, wakey, eggs and bakey!"
+    y "H..huh..?"
+    "You squint your eyes because of the harsh sunlight streaming into your eyes all of a sudden."
+    y "How are you.."
+    n "Lockpicking comes very handy apparently."
+    y "... Alright. That's it. I'm going insane."
+    y "Crazy person just broke in, other crazy person just tried to KILL me last night. WHAT IS GOING ON?!"
+    n "Careful you'll wake up the entire dormitory,[povname]"
+    y "I don't freaking care. AND HOW DO YOU KNOW MY NAME?!"
+    n "Magic."
+    y "Magic my foot. And what do you want now? I thought you wanted me to forget everything. This doesn't exactly help."
+    n "I never wanted you to forget everything. It was just a piece of advice."
+    y "You are insufferable. You still haven't told me what you're doing here."
+    n "I'm here, because I thought I'd seen you somewhere before, and I was right."
+    "He flops on to your spinny chair and spins around, a few white locks coming out of his bun."
+    n "You're in my Quantum physics class."
+    y "..you study here?"
+    n " Well duh. I may be plenty smart already, but a bit more knowledge doesn't hurt anyone."
+    n "I'm also here because using my good looks and amazing intellect, I've figured out why Despair was out following you last night."
+    y "Despair?"
+    n "The guy from last night."
+    y "Okay, and pray tell, Mr Detective, why was he following me then?"
+    n "Because you, my dear [povname], might be a thread."
+    y "Thread? Isn't that what that guy called you last night? What's going on? AND WHAT DOES ANY OF THIS HAVE TO DO WITH THREAD?!"
+    n "Patience, young grasshopper. Ahem, allow me to explain to you what threads are. Threads are the pillars upholding reality, or rather fate."
+    n "Of course there is a thread  for reality, but they haven't been found yet."
+    n "Everything the Threads do is to uphold this timeline's tapestry of fate and make sure it doesn't get tarnished or ragged."
+    n "Each Thread has a power pertaining to their role."
+    n "For example, my sister Louvene is the Thread of Time, and she can mess about with time a little bit, but not too much."
+    n "We aren't given any super fancy powers or anything, but it could sure help in this line of work."
+    y "And you're saying I might be one of these..threads?"
+    n "Yup."
+    y "Which one, then?"
+    n "I don't know? I just met you, like...a few hours ago."
+    n "We'll only know once you do something weird by accident."
+    n "..."
+    n "So done anything weird yet?"   
+    "You glare at him not amused."
+    y "Is there anything else I can do to find out?"
+    n "Nope. Which brings me to the 3rd reason I'm here."
+    y "Which is?"
+    n "After I deducted you might be a Thread and that you're in my class, I went and told Louvene."
+    "He pouts, grumbling."
+    n "And she told me to keep an eye on you, to make sure no accidents happen in the sight of citizens.So basically, I have to babysit. UGH."
+    n "And get this, she told me to not do anything stupid while I'm here. Can you believe it?"
+    y "Yeah, I can."
+    "You get out of bed, and show him the door."
+    y "And I don't need to be babysat; so you can leave now."
+    n "Ugh, you're so mean."
+    "He pouts and you can't help but feel a little bad."
+    "Until he speaks again."
+    n"It's not like I want to babysit you, but I can't let you go walk around without supervision."
+    y "I'm not a kid!"
+    n "Fine, then let me put it this way."
+    n "If me or any of the other Threads aren't there to make sure no one sees it when your abilities suddenly activate, you'll be whisked away to a labratory and be tested on for the rest of your life, before you can even say no."
+
     return
+    
+    
+
+label route_louvene:
+    "Oops, Louvene's route is still under development!"
+    "Please check back again soon."
+
+    return
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    return
+
+ 
