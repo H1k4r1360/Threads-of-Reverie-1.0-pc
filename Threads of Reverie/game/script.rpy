@@ -20,6 +20,31 @@ image game_over_1="images/death.png"
 image screen_black="images/black.png"
 image random_alley="images/random alleyway.png"
 image fall="images/fall.png"
+image fm="images/cg3.png"
+image fm2="images/cg3,1.png"
+image fm3="images/cg3,2.png"
+image fm4="images/cg3,3.png"
+image fm5="images/cg3,4.png"
+image fm6="images/cg3,5.png"
+image catch="images/cg 4.png"
+image uni1="images/CG 5.png"
+image uni2="images/CG 5.1.png"
+image uni3="images/CG 5.2.png"
+image uni4="images/CG 5.3.png"
+image uni5="images/CG 5.4.png"
+image uni6="images/CG 5.5.png"
+image uni7="images/CG 5.6.png"
+image uni8="images/CG 5.7.png"
+image morn="images/cg6.png"
+image bed="images/bed.png"
+image morn1="images/scene 1.png"
+image morn2="images/scene 2.png"
+image morn3="images/scene 3.png"
+image morn4="images/scene 4.png"
+image morn5="images/scene 5.png"
+image morn6="images/scene 6.png"
+image morn7="images/scene 7.png"
+image blinding="images/blank screen.png"
 
 transform street_light_flicker:
     alpha 0.0
@@ -87,7 +112,7 @@ label start:
     scene bg dorm light on
     
     "After you get dressed, you contemplate a few minutes on whether you should go to the convenience store."
-    y"I mean...I'm not thaaaattt hungry...but I also am."
+    y "I mean...I'm not thaaaattt hungry...but I also am."
     y "UGH WHY DO ONLINE DELIVERY APPS NOT DELIVER THIS LATE???"
 
     scene bg hallway
@@ -226,38 +251,59 @@ label run_faster:
     "You squeeze your eyes shut. You wait for the fall, but it never comes. Instead a pair of arms catch you before you fall, and help you up."
     y "Huh..?"
     "You open your eyes to meet a pair of gold ones. And a pair of grinning aquamarine ones."
+    scene fm
     "An identical girl and boy about your age, with the same ephmeral lavender-white hair, though the girl's is darker."
+    scene fm2
     q "Well, well, well. If it isn't the very person we've been looking for, Sis."
+    scene fm3
     q "It seems we meet again, harbringer."
+    scene fm
     c "Threads. What an absolute pleasure to meet you again."
     c "Hand the girl over."
+    scene fm4
     q "See, here's the thing. I don't quite feel like handing over unsuspecting harmless people over to you at the moment. Do you, Louvene?"
+    scene fm3
     q "Not really, brother."
+    scene fm2
     q "There you have it. You already know what I'm going to say next."
+    scene fm
     c "I do. But I'll give you a chance anyway."
+    scene fm5
     q " Very well, then. Go to hell, loser."
     c "First you, then I."
+    scene catch
     "The figure rushes towards you, the breeze whipping their cloak off, and you're just about to catch a glimpse of their face, and then-"
     "You're back on campus."
+    scene uni1
     y "What the-!?"
+    scene uni3
     q "Relax, will you?"
+    scene uni2
     q "He's right. You're quite safe now."
     q "You must be rather confused. and perhaps terrified. I'm Louvene."
+    scene uni4
     q "And I'm Naiche. The cooler, older, hotter twin, clearly."
+    scene uni5
     l "Older by 60 seconds. And you certainly don't act like it. WHAT was that back there?"
     l "WHY would you taunt him like that?"
+    scene uni6
     n "Because he's a prick and I enjoy pissing him off."
     play sound "audio/SIGH.mp3" volume 0.5
     "Louvene rubs her forehead as if she mentally can't bear him."
+    scene uni7
     l "Apologies. My brother can be a bit of an idiot at times."
     n "Hey!"
-    n"I am not an idiot."
+    n "I am not an idiot."
     "He flicks Louvene's forehead, sighing in a mock-dissapointed way."
+    scene uni8
     n "Anyways...I do have some advice for you, you know, to prove I'm not an idiot. Do try to forget what you saw today."
     n "Au revoir."
+    scene screen_black
+    scene bg hallway
     "You blink, confused, and in that instant, they're gone."
     "You walk back to your dorm, disoriented from the events of the night, and flop onto your bed not even bothering to take your shoes off"
-  
+    scene bg dorm light off
+    scene bed
     menu:
         "You close your eyes.":
             jump sleep
@@ -267,6 +313,7 @@ label run_faster:
             jump sleep
 
 label sleep:
+    scene screen_black
     "As darkness takes over, you can't help but realise that you have been in your pajamas the entire night."
     "And atleast 4 people have seen you in them."
     "You groan internally. Whatever happened to \"Nobody will be there this time of night\" ?"
@@ -292,19 +339,26 @@ label route_naiche:
     "...."
     q "Wakey, wakey, eggs and bakey!"
     y "H..huh..?"
+    scene blinding
     "You squint your eyes because of the harsh sunlight streaming into your eyes all of a sudden."
     y "How are you.."
+    scene morn
+    "You look up to see striking cerulean eyes staring down at you, through a fluffy cloud of white hair."
     n "Lockpicking comes very handy apparently."
     y "... Alright. That's it. I'm going insane."
     y "Crazy person just broke in, other crazy person just tried to KILL me last night. WHAT IS GOING ON?!"
+    scene morn1
     n "Careful you'll wake up the entire dormitory,[povname]"
     y "I don't freaking care. AND HOW DO YOU KNOW MY NAME?!"
+    scene morn2
     n "Magic."
     y "Magic my foot. And what do you want now? I thought you wanted me to forget everything. This doesn't exactly help."
+    scene morn3
     n "I never wanted you to forget everything. It was just a piece of advice."
     y "You are insufferable. You still haven't told me what you're doing here."
+    scene morn4
     n "I'm here, because I thought I'd seen you somewhere before, and I was right."
-    "He flops on to your spinny chair and spins around, a few white locks coming out of his bun."
+    "He flops on to your spinny chair and spins around for a moment, his white locks twirling in the air."
     n "You're in my Quantum physics class."
     y "..you study here?"
     n " Well duh. I may be plenty smart already, but a bit more knowledge doesn't hurt anyone."
@@ -341,10 +395,11 @@ label route_naiche:
     n "Ugh, you're so mean."
     "He pouts and you can't help but feel a little bad."
     "Until he speaks again."
-    n"It's not like I want to babysit you, but I can't let you go walk around without supervision."
+    n "It's not like I want to babysit you, but I can't let you go walk around without supervision."
     y "I'm not a kid!"
     n "Fine, then let me put it this way."
-    n "If me or any of the other Threads aren't there to make sure no one sees it when your abilities suddenly activate, you'll be whisked away to a labratory and be tested on for the rest of your life, before you can even say no."
+    n "If me or any of the other Threads aren't there to make sure no one sees it when your abilities suddenly activate...."
+    n "You'll be whisked away to a labratory and be tested on for the rest of your life, before you can even say no."
 
     return
     
