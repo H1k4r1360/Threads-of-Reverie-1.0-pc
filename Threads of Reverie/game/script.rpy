@@ -46,6 +46,162 @@ image morn6="images/scene 6.png"
 image morn7="images/scene 7.png"
 image blinding="images/blank screen.png"
 
+#minigame
+
+#sprite animation
+image player_idle:
+     "images/neutral.png"
+     0.5
+     "images/breathe.png"
+     0.5
+     repeat
+
+image player_walk:
+     "images/walk1.png"
+     0.12
+     "images/walk2.png"
+     0.12
+     repeat
+
+#game code
+init python:
+    import pygame
+
+    class StreetWalk(renpy.Displayable):
+        def __init__(self, **kwargs):
+            super(StreetWalk, self).__init__(**kwargs)
+            self.screen_width = 1900
+            self.screen_height = 1080
+            self.street_width = 3800
+            self.player_width = 200
+            self.player_height = 400
+            self.player_x = 100.0
+            self.player_y = 650
+            self.speed = 350.0
+            self.cafe_x = 3500.0
+            self.camera_trigger = 1450.0
+            self.camera_x = 0.0
+            self.left = False
+            self.right = False
+            self.facing = 1
+            self.last_time = None
+            self.animation_time = 0.0
+            self.street = renpy.displayable("images/street.png")
+            self.idle_frames = [
+                renpy.displayable("images/neutral.png"),
+                renpy.displayable("images/breathe.png"),
+            ]
+            self.walk_frames = [
+                renpy.displayable("images/walk1.png"),
+                renpy.displayable("images/walk2.png"),
+            ]
+            self.finished = False
+
+        def render(self, width, height, st, at):
+            result = renpy.Render(
+                self.screen_width,
+                self.screen_height,
+            )
+
+            if self.last_time is None:
+                self.last_time = st
+
+            dt = max(0.0, min(st - self.last_time, 0.05))
+            self.last_time = st
+
+            direction = 0
+            if self.left:
+                direction -= 1
+            if self.right:
+                direction += 1
+
+            if direction != 0 and not self.finished:
+                self.player_x += direction * self.speed * dt
+                self.facing = direction
+                self.animation_time += dt
+            else:
+                self.animation_time = 0.0
+
+            self.player_x = max(0.0, min(self.cafe_x, self.player_x))
+            self.camera_x = max(
+                0.0,
+                min(
+                    self.player_x - self.camera_trigger,
+                    self.street_width - self.screen_width,
+                ),
+            )
+
+            street_render = renpy.render(
+                self.street,
+                self.street_width,
+                self.screen_height,
+                st,
+                at,
+            )
+            result.blit(street_render, (-int(self.camera_x), 0))
+
+            if direction != 0 and not self.finished:
+                frame_index = int(self.animation_time / 0.12) % len(self.walk_frames)
+                sprite = self.walk_frames[frame_index]
+            else:
+                frame_index = int(st / 0.5) % len(self.idle_frames)
+                sprite = self.idle_frames[frame_index]
+
+            if self.facing == -1:
+                sprite = Transform(sprite, xzoom=-1.0)
+
+            player_render = renpy.render(
+                sprite,
+                self.player_width,
+                self.player_height,
+                st,
+                at,
+            )
+            result.blit(
+                player_render,
+                (
+                    int(self.player_x - self.camera_x),
+                    self.player_y,
+                ),
+            )
+
+            if self.player_x >= self.cafe_x:
+                self.finished = True
+                self.left = False
+                self.right = False
+                renpy.timeout(0)
+            else:
+                renpy.redraw(self, 0.016)
+
+            return result
+
+        def event(self, ev, x, y, st):
+            if self.finished:
+                return "reached_cafe"
+
+            if ev.type == pygame.KEYDOWN:
+                if ev.key in (pygame.K_LEFT, pygame.K_a):
+                    self.left = True
+                elif ev.key in (pygame.K_RIGHT, pygame.K_d):
+                    self.right = True
+            elif ev.type == pygame.KEYUP:
+                if ev.key in (pygame.K_LEFT, pygame.K_a):
+                    self.left = False
+                elif ev.key in (pygame.K_RIGHT, pygame.K_d):
+                    self.right = False
+
+            raise renpy.IgnoreEvent()
+
+screen street_walking():
+    modal True
+    add StreetWalk()
+    text "Press A / D or the arrow keys to walk! -Hikari, your absolutely awesome dev.":
+        xpos 30
+        ypos 30
+        size 40
+        color "#003366"
+                       
+
 transform street_light_flicker:
     alpha 0.0
     linear 0.1 alpha 1.0
@@ -74,8 +230,31 @@ label start:
         $ povname= "Sage"
     y "Voice Recognition Code: This is [povname]."
 
-    "A Reminder: Your gender is simply your choice. There are no alternate routes based on this."
+    "What's your gender? (for pronouns)"
+    menu:
+        "Female":
+            $ pronoun1 = "She"
+            $ pronoun2 = "Her"
+            $ pronoun3 = "Her"
+            $ pronoun4 = "The girl"
+            $ pronoun5 = "girl"
+            jump gender_chosen
+        "Male":
+            $ pronoun1 = "He"
+            $ pronoun2 = "Him"
+            $ pronoun3 = "His"
+            $ pronoun4 = "The boy"
+            $ pronoun5 = "boy"
+            jump gender_chosen
+        "Non- binary":
+            $ pronoun1 = "They"
+            $ pronoun2 = "Them"
+            $ pronoun3 = "Their"
+            $ pronoun4 = "Them"
+            $ pronoun5 = "adult"
+            jump gender_chosen
 
+label gender_chosen:
     
     scene bg hallway
 
@@ -259,16 +438,16 @@ label run_faster:
     q "It seems we meet again, harbringer."
     scene fm
     c "Threads. What an absolute pleasure to meet you again."
-    c "Hand the girl over."
+    c "Hand [pronoun4] over."
     scene fm4
     q "See, here's the thing. I don't quite feel like handing over unsuspecting harmless people over to you at the moment. Do you, Louvene?"
     scene fm3
     q "Not really, brother."
     scene fm2
     q "There you have it. You already know what I'm going to say next."
-    scene fm
-    c "I do. But I'll give you a chance anyway."
     scene fm5
+    c "I do. But I'll give you a chance anyway."
+    scene fm6
     q " Very well, then. Go to hell, loser."
     c "First you, then I."
     scene catch
@@ -381,7 +560,7 @@ label route_naiche:
     n "We'll only know once you do something weird by accident."
     n "..."
     n "So done anything weird yet?"   
-    "You glare at him not amused."
+    "You glare at him, not amused."
     y "Is there anything else I can do to find out?"
     n "Nope. Which brings me to the 3rd reason I'm here."
     y "Which is?"
@@ -392,22 +571,42 @@ label route_naiche:
     y "Yeah, I can."
     "You get out of bed, and show him the door."
     y "And I don't need to be babysat; so you can leave now."
-    n "Ugh, you're so mean."
-    "He pouts and you can't help but feel a little bad."
-    "Until he speaks again."
     n "It's not like I want to babysit you, but I can't let you go walk around without supervision."
     y "I'm not a kid!"
     n "Fine, then let me put it this way."
     n "If me or any of the other Threads aren't there to make sure no one sees it when your abilities suddenly activate...."
     n "You'll be whisked away to a labratory and be tested on for the rest of your life, before you can even say no."
-
+    y "Ha?"
+    "He starts walking out the door."
+    y "w-WAIT!! What do you mean!??"
+    "He turns to you with a devilish smirk."
+    n "I thought you were too old to be babysat?"
+    y "I still am, but...You can't just leave me here after saying something like that?!"
+    y "What if I really do get kidnapped and experimented on?!"
+    n "Hmm, I thought you were already a big [pronoun5] already?"
+    y "Ugh! You know what? I am! This is probably just some elaborate stunt anyway."
+    "He gives a thoughtfull look."
+    n "Mr.Creepy figure from last night would disagree."
+    "You shudder at the thought of that figure."
+    n "Anyways, if you ever change your mind about being babysat...meet me at Basil's. It's where I usually do all my work."
+    n "Ciao, [povname]."
+    "He winks, and walks off. You sigh."
+    "He is so...ANNNOYING!!!! EVEN WORSE ANNOYINGLY ATTRACTIVE!!!"
+    "That incredibly silky and fluffy looking soft white hair, like a cloud. And those eyes...UGH!!!" 
+    "This is ridiculous,[povname]! You seriously cannot fall for some annoying yet beautiful stranger you just met!"
+    "But...he does have a point. That person from last night was seriously creepy. And as much as you want to deny it...You need to go to Basil's."
+    "You get dressed and head out to Basil's."
+    call screen street_walking
+    if _return == "reached_cafe":
+      scene morn
+      with dissolve
+      "You spot him almost immediately, with that mop of white hair."
     return
     
     
 
 label route_louvene:
-    "Oops, Louvene's route is still under development!"
-    "Please check back again soon."
+    ""
 
     return
     
