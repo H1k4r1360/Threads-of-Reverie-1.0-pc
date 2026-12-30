@@ -45,7 +45,7 @@ image morn5="images/scene 5.png"
 image morn6="images/scene 6.png"
 image morn7="images/scene 7.png"
 image blinding="images/blank screen.png"
-
+set naiche_points = 0
 #minigame
 
 #sprite animation
@@ -216,6 +216,7 @@ define q = Character("???")
 define l = Character("Louvene", color="#df9ef0")
 define n = Character("Naiche", color="#b5cdec")
 define nvl_narrator = Character(None, kind=nvl)
+default naiche_points = 0
 
 
 define config.adv_nvl_transition= None
@@ -591,6 +592,14 @@ label route_naiche:
     n "Anyways, if you ever change your mind about being babysat...meet me at Basil's. It's where I usually do all my work."
     n "Ciao, [povname]."
     "He winks, and walks off. You sigh."
+   
+    menu:
+     "He can't be serious. Threads? The whole idea is utterly ridiculous.":
+          jump death_2
+     "This sounds ridiculous. But...that figure from last night means he might be telling the truth.":
+           jump yay_you_beat_death
+
+label yay_you_beat_death:
     "He is so...ANNNOYING!!!! EVEN WORSE ANNOYINGLY ATTRACTIVE!!!"
     "That incredibly silky and fluffy looking soft white hair, like a cloud. And those eyes...UGH!!!" 
     "This is ridiculous,[povname]! You seriously cannot fall for some annoying yet beautiful stranger you just met!"
@@ -599,9 +608,59 @@ label route_naiche:
     call screen street_walking
     if _return == "reached_cafe":
       scene morn
-      with dissolve
       "You spot him almost immediately, with that mop of white hair."
-    return
+      "You swear that guy has superhuman senses because he looks up and grins at you just as you walk towards him."
+      y "You're here."
+      n "You called."
+      y "No, I did not. I don't even have your number."
+      n "Yes, but I sensed it."
+      "He must have seen your unamused look because he pouts."
+      n "Never mind."
+      n "Anyway. So you've decided to stick with me ?"
+      y "I mean...It's better than dying. Or getting abducted."
+      n "Good choice, good choice. Do you want anything? My treat."
+      y "I'm good. Getting back to the matter at hand-"
+      n "But the brownies here are to die for!"
+      y "But, you were the one going on about getting-"
+      n "I know, I know. But we're really not going to be doing anything, except for you being somewhere I can keep an eye on you, and right now that place is here, since i have an assignment ehich is due today."
+      y "And you haven't started?"
+      n "Well..I was..busy!"
+      y "Doing what?"
+      n "Saving you of course!"
+      n "And as a reward for my services, surely I should get some help for my assignment?"
+      "He looks hopefully at you, rather like a puppy."
+
+      menu:
+          "I'm not bored enough to even attempt that.":
+              n "Oh man. Guess I'm going it alone..."
+              "He looks a bit like a wounded puppy."
+              "He starts working on his assignment, and you scroll through your phone, bored within a few minutes."
+             "You sigh and help him anyway."
+              "You can't ignore the way his face lights up, and how you can almost see his tail wagging."
+               "...."
+          "Fine. I guess I'll take one of those brownies after all.":
+              "He grins; bright and unguarded, and taking you aback. You feel your face getting hot and turn away. He looks a bit like a puppy."
+              "You begin to help him with the assignment and don't even notice the hours passing by."
+              "...."
+              "Naiche was right, these brownies are really good."
+              "He's also surprisingly less annoying than you thought."
+              "He steals a bite of your brownie."
+              "You take it back. Naiche is...even more annoying than you thought."
+      
+            
+      
+      
+
+label death_2:
+  "..."
+  "Threads. You snort. Honestly, you can't believe you actually fell for it at first."
+  "Hours pass. You continue your classes, panicking over tests like usual."
+  "At night, you head back to your dorm, tired and barely making it up the stairs."
+  "You flop onto your bed, wishing you could just lie there and not wake up to tomorrow."
+  "...Something sharp penetrates your chest."
+  "Your wish is granted, as you lay in a pool of your own blood."
+  "GAME OVER."
+  return
     
     
 
